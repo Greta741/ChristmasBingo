@@ -15,37 +15,37 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     text: { lt: 'Rogės', en: 'Sleigh' },
   },
   {
-    id: 'medium-04',
+    id: 'medium-03',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Elfas', en: 'Elf' },
   },
   {
-    id: 'medium-05',
+    id: 'medium-04',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Saldainio lazdelė', en: 'Candy cane' },
+    text: { lt: 'Saldainis', en: 'Candy' },
   },
   {
-    id: 'medium-07',
+    id: 'medium-05',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdiniai varpeliai', en: 'Christmas bells' },
   },
   {
-    id: 'medium-08',
+    id: 'medium-06',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Didelis kaspinas', en: 'Large bow' },
   },
   {
-    id: 'medium-10',
+    id: 'medium-07',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Papuošta tvora', en: 'Decorated fence' },
   },
   {
-    id: 'medium-11',
+    id: 'medium-08',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -54,7 +54,7 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-12',
+    id: 'medium-09',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -63,7 +63,7 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-14',
+    id: 'medium-10',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -72,37 +72,25 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-16',
-    categoryId: CategoryId.Medium,
-    source: PromptSource.BuiltIn,
-    text: { lt: 'Mėlynos Lemputės', en: 'Blue lights' },
-  },
-  {
-    id: 'medium-17',
+    id: 'medium-11',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Trys vienodos dekoracijos', en: 'Three matching decorations' },
   },
   {
-    id: 'medium-18',
+    id: 'medium-12',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdinė kojinė', en: 'Christmas stocking' },
   },
   {
-    id: 'medium-19',
+    id: 'medium-13',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdinis žibintas', en: 'Christmas lantern' },
   },
   {
-    id: 'medium-20',
-    categoryId: CategoryId.Medium,
-    source: PromptSource.BuiltIn,
-    text: { lt: 'Sidabrinė dekoracija', en: 'Silver decoration' },
-  },
-  {
-    id: 'medium-21',
+    id: 'medium-14',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -111,12 +99,33 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-22',
+    id: 'medium-15',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
       lt: 'Papuošta eglutė be lempučių',
       en: 'Decorated Christmas tree without lights',
+    },
+  },
+  {
+    id: 'medium-16',
+    categoryId: CategoryId.Medium,
+    source: PromptSource.BuiltIn,
+    text: { lt: 'Kalėdinė kepurė', en: 'Christmas hat' },
+  },
+  {
+    id: 'medium-17',
+    categoryId: CategoryId.Medium,
+    source: PromptSource.BuiltIn,
+    text: { lt: 'Dovana', en: 'Gift' },
+  },
+  {
+    id: 'medium-18',
+    categoryId: CategoryId.Medium,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Girlianda tik su mėlynomis lemputėmis',
+      en: 'String lights with only blue bulbs',
     },
   },
 ])

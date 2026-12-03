@@ -3,7 +3,7 @@ import { defineDefaultPrompts } from './defineDefaultPrompts'
 
 export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
   {
-    id: 'hard-13',
+    id: 'hard-01',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: { lt: 'Pingvinas', en: 'Penguin' },
@@ -18,22 +18,16 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     id: 'hard-03',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Traukinukas', en: 'Miniature train' },
+    text: { lt: 'Judanti dekoracija', en: 'Moving decoration' },
   },
   {
     id: 'hard-04',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Judanti dekoracija', en: 'Moving decoration' },
+    text: { lt: 'Kalėdinė muzika', en: 'Christmas music' },
   },
   {
     id: 'hard-05',
-    categoryId: CategoryId.Hard,
-    source: PromptSource.BuiltIn,
-    text: { lt: 'Grojanti dekoracija', en: 'Decoration playing music' },
-  },
-  {
-    id: 'hard-08',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -42,22 +36,13 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-09',
+    id: 'hard-06',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdų senelis ant kopėčių', en: 'Santa Claus on a ladder' },
   },
   {
-    id: 'hard-11',
-    categoryId: CategoryId.Hard,
-    source: PromptSource.BuiltIn,
-    text: {
-      lt: 'Kalėdiškai papuošta gyvūno būda',
-      en: 'Festively decorated pet house',
-    },
-  },
-  {
-    id: 'hard-12',
+    id: 'hard-07',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -66,18 +51,30 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-14',
-    categoryId: CategoryId.Hard,
-    source: PromptSource.BuiltIn,
-    text: { lt: 'Prakartėlė', en: 'Nativity scene' },
-  },
-  {
-    id: 'hard-15',
+    id: 'hard-08',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
       lt: 'Eglutė su bent trim skirtingom lemputėm',
       en: 'Christmas tree with at least three different types of lights',
+    },
+  },
+  {
+    id: 'hard-09',
+    categoryId: CategoryId.Hard,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Eglutė tik iš lempučių',
+      en: 'Christmas tree made entirely of lights',
+    },
+  },
+  {
+    id: 'hard-10',
+    categoryId: CategoryId.Hard,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Papuošta bent 2 metrų aukščio eglutė',
+      en: 'Decorated Christmas tree at least 2 metres tall',
     },
   },
 ])

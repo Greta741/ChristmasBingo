@@ -27,7 +27,7 @@ export const FUNNY_DEFAULT_PROMPTS = defineDefaultPrompts([
     text: { lt: 'Kalėdų senelis patekęs į bėdą', en: 'Santa Claus in trouble' },
   },
   {
-    id: 'funny-05',
+    id: 'funny-04',
     categoryId: CategoryId.Funny,
     source: PromptSource.BuiltIn,
     text: {
@@ -36,7 +36,7 @@ export const FUNNY_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'funny-07',
+    id: 'funny-05',
     categoryId: CategoryId.Funny,
     source: PromptSource.BuiltIn,
     text: {
@@ -45,7 +45,7 @@ export const FUNNY_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'funny-08',
+    id: 'funny-06',
     categoryId: CategoryId.Funny,
     source: PromptSource.BuiltIn,
     text: {
@@ -54,21 +54,12 @@ export const FUNNY_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'funny-09',
+    id: 'funny-07',
     categoryId: CategoryId.Funny,
     source: PromptSource.BuiltIn,
     text: {
       lt: '„Diskoteka“ – greitai mirksinčios įvairiaspalvės lemputės.',
       en: '“Disco” – rapidly flashing multicoloured lights.',
     },
-  },
-  {
-    id: 'funny-10',
-    categoryId: CategoryId.Funny,
-    source: PromptSource.BuiltIn,
-    text: {
-      lt: '„Kalėdinis chaosas“ – bent 3 skirtingi dekoracijų stiliai viename kieme.',
-      en: '“Christmas chaos” – at least 3 different decoration styles in one yard.',
-    },
-  },
+  }
 ])
