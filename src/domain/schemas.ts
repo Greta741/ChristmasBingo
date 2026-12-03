@@ -170,6 +170,7 @@ export const legacyPersistedLocalStateSchema = z.object({
 })
 
 const appStateShape = {
+  allocationDefaultsSignature: z.string().default(''),
   categories: categoryPreferencesStateSchema,
   language: languageSchema.nullable(),
   freeCenter: z.boolean().default(true),

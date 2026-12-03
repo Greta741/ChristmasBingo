@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { DEFAULT_CATEGORY_ALLOCATION } from '../../defaults'
+import { DEFAULT_ALLOCATION_SIGNATURE } from '../../defaults/categoryAllocation'
 import {
   CategoryId,
   PromptSource,
@@ -9,9 +10,13 @@ import {
   type Language,
 } from '../../domain/models'
 import { createId } from '../../services/createId'
-import { getCategoryPrompts } from '../../domain/resolveCategories'
+import {
+  getCategoryPrompts,
+  resetCategoryAmounts,
+} from '../../domain/resolveCategories'
 
 const initialState: AppState = {
+  allocationDefaultsSignature: DEFAULT_ALLOCATION_SIGNATURE,
   categories: {
     [CategoryId.Easy]: {
       customPrompts: [],
@@ -84,10 +89,8 @@ const appStateSlice = createSlice({
       const category = state.categories[action.payload]
       category.customPrompts = []
       category.deletedBuiltInPromptIds = []
-      category.amount = Math.min(
-        category.amount,
-        getCategoryPrompts(action.payload, category).length,
-      )
+      resetCategoryAmounts(state.categories)
+      state.allocationDefaultsSignature = DEFAULT_ALLOCATION_SIGNATURE
     },
     setCategoryAmount: (
       state,

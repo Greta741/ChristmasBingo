@@ -59,6 +59,7 @@ export interface CategoryPreferences {
 export type CategoryPreferencesState = Record<CategoryId, CategoryPreferences>
 
 export interface AppState {
+  allocationDefaultsSignature: string
   categories: CategoryPreferencesState
   language: Language | null
   freeCenter: boolean

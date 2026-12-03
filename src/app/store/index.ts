@@ -19,7 +19,12 @@ const persistConfig: PersistConfig<AppState> = {
   key: 'christmas-bingo',
   version: LOCAL_STORAGE_SCHEMA_VERSION,
   storage: persistenceStorage,
-  whitelist: ['categories', 'language', 'freeCenter'],
+  whitelist: [
+    'categories',
+    'language',
+    'freeCenter',
+    'allocationDefaultsSignature',
+  ],
 }
 
 const persistedReducer = persistReducer(persistConfig, appStateReducer)

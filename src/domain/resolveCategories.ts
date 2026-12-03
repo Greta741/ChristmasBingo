@@ -1,4 +1,5 @@
 import { DEFAULT_PROMPTS } from '../defaults'
+import { DEFAULT_CATEGORY_ALLOCATION } from '../defaults/categoryAllocation'
 import {
   CategoryId,
   type CategoriesState,
@@ -32,4 +33,15 @@ export function resolveCategories(
       ]
     }),
   ) as CategoriesState
+}
+
+export function resetCategoryAmounts(
+  categories: CategoryPreferencesState,
+): void {
+  for (const id of Object.values(CategoryId)) {
+    categories[id].amount = Math.min(
+      DEFAULT_CATEGORY_ALLOCATION[id],
+      getCategoryPrompts(id, categories[id]).length,
+    )
+  }
 }

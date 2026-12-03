@@ -110,4 +110,10 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
       en: 'String lights with only blue bulbs',
     },
   },
+  {
+    id: 'medium-17',
+    categoryId: CategoryId.Medium,
+    source: PromptSource.BuiltIn,
+    text: { lt: 'Kalėdinis užrašas', en: 'Christmas sign' },
+  },
 ])

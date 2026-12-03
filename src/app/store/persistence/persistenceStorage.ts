@@ -10,7 +10,11 @@ import {
   type CategoryPreferences,
   type CategoryPreferencesState,
 } from '../../../domain/models'
-import { resolveCategories } from '../../../domain/resolveCategories'
+import {
+  resolveCategories,
+  resetCategoryAmounts,
+} from '../../../domain/resolveCategories'
+import { DEFAULT_ALLOCATION_SIGNATURE } from '../../../defaults/categoryAllocation'
 
 export type PersistenceOperation = 'read' | 'write'
 
@@ -92,6 +96,10 @@ export function normalizeSerializedState(
     isLegacy ? legacyPersistedLocalStateSchema : persistedLocalStateSchema
   ).safeParse({
     schemaVersion: persistMetadata.version,
+    allocationDefaultsSignature:
+      'allocationDefaultsSignature' in storedState
+        ? parseStoredProperty(storedState, 'allocationDefaultsSignature')
+        : '',
     categories: parseStoredProperty(storedState, 'categories'),
     language: parseStoredProperty(storedState, 'language'),
     freeCenter:
@@ -130,6 +138,16 @@ export function normalizeSerializedState(
   const categories = JSON.parse(
     storedState.categories as string,
   ) as CategoryPreferencesState
+  const savedSignature =
+    'allocationDefaultsSignature' in storedState
+      ? parseStoredProperty(storedState, 'allocationDefaultsSignature')
+      : ''
+  if (savedSignature !== DEFAULT_ALLOCATION_SIGNATURE) {
+    resetCategoryAmounts(categories)
+  }
+  storedState.allocationDefaultsSignature = JSON.stringify(
+    DEFAULT_ALLOCATION_SIGNATURE,
+  )
   const resolved = resolveCategories(categories)
   for (const id of Object.values(CategoryId)) {
     categories[id].amount = resolved[id].amount

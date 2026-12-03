@@ -24,7 +24,7 @@ export const resources = {
         deletePrompt: 'Ištrinti dekoraciją: {{prompt}}',
         resetCategory: 'Atkurti „{{category}}“ dekoracijas',
         resetConfirmation:
-          'Kategorijos „{{category}}“ pridėtos dekoracijos bus ištrintos, o pradinės dekoracijos – atkurtos. Sugeneruotos kortelės nesikeis. Ar tęsti?',
+          'Kategorijos „{{category}}“ pridėtos dekoracijos bus ištrintos, o pradinės dekoracijos – atkurtos. Visų kategorijų kiekiai bus grąžinti į numatytuosius. Sugeneruotos kortelės nesikeis. Ar tęsti?',
         reset: 'Atkurti',
         easy: 'Lengvi',
         medium: 'Vidutiniai',
@@ -164,7 +164,7 @@ export const resources = {
         deletePrompt: 'Delete decoration: {{prompt}}',
         resetCategory: 'Restore “{{category}}” decorations',
         resetConfirmation:
-          'Custom decorations in “{{category}}” will be deleted and the original decorations restored. Generated cards will stay unchanged. Continue?',
+          'Custom decorations in “{{category}}” will be deleted and the original decorations restored. Amounts for all categories will return to their defaults. Generated cards will stay unchanged. Continue?',
         reset: 'Restore',
         easy: 'Easy',
         medium: 'Medium',
