@@ -1,3 +1,4 @@
+import { selectCategories } from '../../app/store/selectors'
 import { useRef, useState } from 'react'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
@@ -91,7 +92,7 @@ const GenerateBar = styled('div')(({ theme }) => ({
 
 export function CreateView() {
   const { t, i18n } = useTranslation()
-  const categories = useAppSelector((state) => state.categories)
+  const categories = useAppSelector(selectCategories)
   const [cards, setCards] = useState<BingoCard[]>([])
   const [batchSize, setBatchSize] = useState(1)
   const dispatch = useAppDispatch()

@@ -1,8 +1,16 @@
 import type { WebStorage } from 'redux-persist'
 import {
   LOCAL_STORAGE_SCHEMA_VERSION,
+  legacyPersistedLocalStateSchema,
   persistedLocalStateSchema,
 } from '../../../domain/schemas'
+import {
+  CategoryId,
+  PromptSource,
+  type CategoryPreferences,
+  type CategoryPreferencesState,
+} from '../../../domain/models'
+import { resolveCategories } from '../../../domain/resolveCategories'
 
 export type PersistenceOperation = 'read' | 'write'
 
@@ -49,7 +57,10 @@ function parseStoredProperty(
   return JSON.parse(value) as unknown
 }
 
-function validateSerializedState(serializedState: string) {
+export function normalizeSerializedState(
+  serializedState: string,
+  allowLegacy = false,
+): string {
   const parsedState = JSON.parse(serializedState) as unknown
 
   if (
@@ -72,11 +83,14 @@ function validateSerializedState(serializedState: string) {
     throw new Error('Persisted schema version is missing or invalid')
   }
 
-  if (persistMetadata.version !== LOCAL_STORAGE_SCHEMA_VERSION) {
+  const isLegacy = allowLegacy && persistMetadata.version === 1
+  if (!isLegacy && persistMetadata.version !== LOCAL_STORAGE_SCHEMA_VERSION) {
     throw new Error('Persisted data uses an unsupported schema version')
   }
 
-  const validationResult = persistedLocalStateSchema.safeParse({
+  const validationResult = (
+    isLegacy ? legacyPersistedLocalStateSchema : persistedLocalStateSchema
+  ).safeParse({
     schemaVersion: persistMetadata.version,
     categories: parseStoredProperty(storedState, 'categories'),
     language: parseStoredProperty(storedState, 'language'),
@@ -89,6 +103,39 @@ function validateSerializedState(serializedState: string) {
   if (!validationResult.success) {
     throw new Error('Persisted application data failed validation')
   }
+
+  if (isLegacy) {
+    const legacy = legacyPersistedLocalStateSchema.parse(validationResult.data)
+    // IDs were renumbered before this migration. Old missing IDs cannot safely
+    // identify deletions, so restore built-ins once while retaining custom prompts.
+    const categories = Object.fromEntries(
+      Object.values(CategoryId).map((id): [CategoryId, CategoryPreferences] => [
+        id,
+        {
+          customPrompts: legacy.categories[id].prompts.filter(
+            (prompt) => prompt.source === PromptSource.Custom,
+          ),
+          deletedBuiltInPromptIds: [],
+          amount: legacy.categories[id].amount,
+        },
+      ]),
+    ) as CategoryPreferencesState
+    storedState.categories = JSON.stringify(categories)
+    storedState._persist = JSON.stringify({
+      ...persistMetadata,
+      version: LOCAL_STORAGE_SCHEMA_VERSION,
+    })
+  }
+
+  const categories = JSON.parse(
+    storedState.categories as string,
+  ) as CategoryPreferencesState
+  const resolved = resolveCategories(categories)
+  for (const id of Object.values(CategoryId)) {
+    categories[id].amount = resolved[id].amount
+  }
+  storedState.categories = JSON.stringify(categories)
+  return JSON.stringify(storedState)
 }
 
 export function blockPersistenceWrites(
@@ -119,7 +166,7 @@ export const persistenceStorage: WebStorage = {
       const value = getLocalStorage().getItem(key)
 
       if (value !== null) {
-        validateSerializedState(value)
+        return normalizeSerializedState(value, true)
       }
 
       return value
@@ -134,8 +181,7 @@ export const persistenceStorage: WebStorage = {
     }
 
     try {
-      validateSerializedState(value)
-      getLocalStorage().setItem(key, value)
+      getLocalStorage().setItem(key, normalizeSerializedState(value))
     } catch (error) {
       throw blockPersistenceWrites('write', error)
     }

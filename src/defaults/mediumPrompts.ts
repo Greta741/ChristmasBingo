@@ -57,40 +57,22 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     id: 'medium-09',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
-    text: {
-      lt: 'Bent trys elniai viename kieme',
-      en: 'At least three reindeer in one yard',
-    },
+    text: { lt: 'Trys vienodos dekoracijos', en: 'Three matching decorations' },
   },
   {
     id: 'medium-10',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
-    text: {
-      lt: 'Šviečiantys varvekliai nuo stogo',
-      en: 'Glowing icicles hanging from a roof',
-    },
+    text: { lt: 'Kalėdinė kojinė', en: 'Christmas stocking' },
   },
   {
     id: 'medium-11',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Trys vienodos dekoracijos', en: 'Three matching decorations' },
-  },
-  {
-    id: 'medium-12',
-    categoryId: CategoryId.Medium,
-    source: PromptSource.BuiltIn,
-    text: { lt: 'Kalėdinė kojinė', en: 'Christmas stocking' },
-  },
-  {
-    id: 'medium-13',
-    categoryId: CategoryId.Medium,
-    source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdinis žibintas', en: 'Christmas lantern' },
   },
   {
-    id: 'medium-14',
+    id: 'medium-12',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -99,7 +81,7 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-15',
+    id: 'medium-13',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {
@@ -108,19 +90,19 @@ export const MEDIUM_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'medium-16',
+    id: 'medium-14',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdinė kepurė', en: 'Christmas hat' },
   },
   {
-    id: 'medium-17',
+    id: 'medium-15',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: { lt: 'Dovana', en: 'Gift' },
   },
   {
-    id: 'medium-18',
+    id: 'medium-16',
     categoryId: CategoryId.Medium,
     source: PromptSource.BuiltIn,
     text: {

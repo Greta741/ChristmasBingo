@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { DEFAULT_CATEGORY_ALLOCATION, DEFAULT_PROMPTS } from '../../defaults'
+import { DEFAULT_CATEGORY_ALLOCATION } from '../../defaults'
 import {
   CategoryId,
   PromptSource,
@@ -7,35 +7,30 @@ import {
   type CustomPrompt,
   type AppState,
   type Language,
-  type Prompt,
 } from '../../domain/models'
 import { createId } from '../../services/createId'
-
-function getDefaultPrompts(categoryId: CategoryId): Prompt[] {
-  return DEFAULT_PROMPTS.filter(
-    (prompt) => prompt.categoryId === categoryId,
-  ).map((prompt) => ({
-    ...prompt,
-    text: { ...prompt.text },
-  }))
-}
+import { getCategoryPrompts } from '../../domain/resolveCategories'
 
 const initialState: AppState = {
   categories: {
     [CategoryId.Easy]: {
-      prompts: getDefaultPrompts(CategoryId.Easy),
+      customPrompts: [],
+      deletedBuiltInPromptIds: [],
       amount: DEFAULT_CATEGORY_ALLOCATION[CategoryId.Easy],
     },
     [CategoryId.Medium]: {
-      prompts: getDefaultPrompts(CategoryId.Medium),
+      customPrompts: [],
+      deletedBuiltInPromptIds: [],
       amount: DEFAULT_CATEGORY_ALLOCATION[CategoryId.Medium],
     },
     [CategoryId.Hard]: {
-      prompts: getDefaultPrompts(CategoryId.Hard),
+      customPrompts: [],
+      deletedBuiltInPromptIds: [],
       amount: DEFAULT_CATEGORY_ALLOCATION[CategoryId.Hard],
     },
     [CategoryId.Funny]: {
-      prompts: getDefaultPrompts(CategoryId.Funny),
+      customPrompts: [],
+      deletedBuiltInPromptIds: [],
       amount: DEFAULT_CATEGORY_ALLOCATION[CategoryId.Funny],
     },
   },
@@ -60,7 +55,7 @@ const appStateSlice = createSlice({
         const prompt = action.payload
         if (!prompt.text || prompt.text.length > CUSTOM_PROMPT_MAX_LENGTH)
           return
-        state.categories[prompt.categoryId].prompts.push(prompt)
+        state.categories[prompt.categoryId].customPrompts.push(prompt)
       },
     },
     deletePrompt: (
@@ -68,26 +63,31 @@ const appStateSlice = createSlice({
       action: PayloadAction<{ categoryId: CategoryId; promptId: string }>,
     ) => {
       const category = state.categories[action.payload.categoryId]
-      category.prompts = category.prompts.filter(
-        (prompt) => prompt.id !== action.payload.promptId,
+      const { categoryId, promptId } = action.payload
+      const prompt = getCategoryPrompts(categoryId, category).find(
+        (entry) => entry.id === promptId,
       )
-      category.amount = Math.min(category.amount, category.prompts.length)
+      if (!prompt) return
+      if (prompt.source === PromptSource.Custom) {
+        category.customPrompts = category.customPrompts.filter(
+          (entry) => entry.id !== promptId,
+        )
+      } else {
+        category.deletedBuiltInPromptIds.push(promptId)
+      }
+      category.amount = Math.min(
+        category.amount,
+        getCategoryPrompts(categoryId, category).length,
+      )
     },
     restoreCategoryDefaults: (state, action: PayloadAction<CategoryId>) => {
       const category = state.categories[action.payload]
-      category.prompts = getDefaultPrompts(action.payload)
-      category.amount = Math.min(category.amount, category.prompts.length)
-    },
-    replaceCategoryPrompts: (
-      state,
-      action: PayloadAction<{
-        categoryId: CategoryId
-        prompts: Prompt[]
-      }>,
-    ) => {
-      const category = state.categories[action.payload.categoryId]
-      category.prompts = action.payload.prompts
-      category.amount = Math.min(category.amount, action.payload.prompts.length)
+      category.customPrompts = []
+      category.deletedBuiltInPromptIds = []
+      category.amount = Math.min(
+        category.amount,
+        getCategoryPrompts(action.payload, category).length,
+      )
     },
     setCategoryAmount: (
       state,
@@ -102,7 +102,7 @@ const appStateSlice = createSlice({
         0,
       )
       const maximumAmount = Math.min(
-        selectedCategory.prompts.length,
+        getCategoryPrompts(action.payload.categoryId, selectedCategory).length,
         25 - otherCategoriesAmount,
       )
 
@@ -124,7 +124,6 @@ export const {
   addCustomPrompt,
   deletePrompt,
   restoreCategoryDefaults,
-  replaceCategoryPrompts,
   setCategoryAmount,
   setLanguagePreference,
   setFreeCenter,

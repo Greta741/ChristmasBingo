@@ -1,3 +1,4 @@
+import { selectCategories } from '../../../app/store/selectors'
 import { useState } from 'react'
 import AddIcon from '@mui/icons-material/Add'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
@@ -92,7 +93,7 @@ export function Category({ categoryId }: { categoryId: CategoryId }) {
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
   const { t, i18n } = useTranslation()
   const dispatch = useAppDispatch()
-  const categories = useAppSelector((state) => state.categories)
+  const categories = useAppSelector(selectCategories)
   const category = categories[categoryId]
   const total = Object.values(categories).reduce(
     (sum, entry) => sum + entry.amount,

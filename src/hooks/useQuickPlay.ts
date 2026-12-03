@@ -1,3 +1,4 @@
+import { selectCategories } from '../app/store/selectors'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -9,7 +10,7 @@ import { bingoCardRepository } from '../services/bingoCardRepository'
 export function useQuickPlay() {
   const { i18n } = useTranslation()
   const navigate = useNavigate()
-  const categories = useAppSelector((state) => state.categories)
+  const categories = useAppSelector(selectCategories)
   const freeCenter = useAppSelector((state) => state.freeCenter)
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState(false)

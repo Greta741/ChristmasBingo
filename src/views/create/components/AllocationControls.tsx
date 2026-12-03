@@ -1,3 +1,4 @@
+import { selectCategories } from '../../../app/store/selectors'
 import Alert from '@mui/material/Alert'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
@@ -39,7 +40,7 @@ export function AllocationControls({
   minimumPrompts?: number
 }) {
   const { t } = useTranslation()
-  const categories = useAppSelector((state) => state.categories)
+  const categories = useAppSelector(selectCategories)
   const total = Object.values(categories).reduce(
     (sum, category) => sum + category.amount,
     0,

@@ -15,11 +15,12 @@ import {
   type CategoryAllocation,
   type CategoriesState,
   type CategoryState,
+  type CategoryPreferencesState,
   type CustomPrompt,
   type Prompt,
 } from './models'
 
-export const LOCAL_STORAGE_SCHEMA_VERSION = 1
+export const LOCAL_STORAGE_SCHEMA_VERSION = 2
 export const INDEXED_DB_SCHEMA_VERSION = 1
 
 export const languageSchema = z.enum(['lt', 'en'])
@@ -117,8 +118,59 @@ export const categoriesStateSchema: z.ZodType<CategoriesState> = z
     }
   })
 
-const appStateShape = {
+const categoryPreferencesSchema = z.object({
+  customPrompts: z.array(customPromptSchema),
+  deletedBuiltInPromptIds: z.array(z.string().min(1)),
+  amount: z.number().int().nonnegative(),
+})
+
+export const categoryPreferencesStateSchema: z.ZodType<CategoryPreferencesState> =
+  z
+    .object({
+      [CategoryId.Easy]: categoryPreferencesSchema,
+      [CategoryId.Medium]: categoryPreferencesSchema,
+      [CategoryId.Hard]: categoryPreferencesSchema,
+      [CategoryId.Funny]: categoryPreferencesSchema,
+    })
+    .superRefine((categories, context) => {
+      const seenIds = new Set<string>()
+      let totalAmount = 0
+      Object.entries(categories).forEach(([categoryId, category]) => {
+        totalAmount += category.amount
+        category.customPrompts.forEach((prompt, index) => {
+          if (
+            prompt.categoryId !== categoryId ||
+            !prompt.id.startsWith('custom-') ||
+            seenIds.has(prompt.id)
+          ) {
+            context.addIssue({
+              code: 'custom',
+              message:
+                'Custom prompt must have a unique custom ID and match its category',
+              path: [categoryId, 'customPrompts', index],
+            })
+          }
+          seenIds.add(prompt.id)
+        })
+      })
+      if (totalAmount > 25) {
+        context.addIssue({
+          code: 'custom',
+          message: 'Total category amount cannot exceed 25',
+          path: [],
+        })
+      }
+    })
+
+export const legacyPersistedLocalStateSchema = z.object({
+  schemaVersion: z.literal(1),
   categories: categoriesStateSchema,
+  language: languageSchema.nullable(),
+  freeCenter: z.boolean().default(true),
+})
+
+const appStateShape = {
+  categories: categoryPreferencesStateSchema,
   language: languageSchema.nullable(),
   freeCenter: z.boolean().default(true),
 }

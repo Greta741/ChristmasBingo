@@ -77,4 +77,13 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
       en: 'Decorated Christmas tree at least 2 metres tall',
     },
   },
+  {
+    id: 'hard-11',
+    categoryId: CategoryId.Hard,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Bent trys elniai viename kieme',
+      en: 'At least three reindeer in one yard',
+    },
+  },
 ])

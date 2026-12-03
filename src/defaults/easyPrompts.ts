@@ -104,4 +104,13 @@ export const EASY_DEFAULT_PROMPTS = defineDefaultPrompts([
     source: PromptSource.BuiltIn,
     text: { lt: 'Papuošti laiptų turėklai', en: 'Decorated stair railings' },
   },
+  {
+    id: 'easy-15',
+    categoryId: CategoryId.Easy,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Šviečiantys varvekliai nuo stogo',
+      en: 'Glowing icicles hanging from a roof',
+    },
+  },
 ])

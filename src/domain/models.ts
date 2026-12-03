@@ -50,8 +50,16 @@ export interface CategoryState {
 
 export type CategoriesState = Record<CategoryId, CategoryState>
 
+export interface CategoryPreferences {
+  customPrompts: CustomPrompt[]
+  deletedBuiltInPromptIds: string[]
+  amount: number
+}
+
+export type CategoryPreferencesState = Record<CategoryId, CategoryPreferences>
+
 export interface AppState {
-  categories: CategoriesState
+  categories: CategoryPreferencesState
   language: Language | null
   freeCenter: boolean
 }
