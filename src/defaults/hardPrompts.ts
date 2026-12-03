@@ -6,28 +6,22 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     id: 'hard-01',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Pingvinas', en: 'Penguin' },
+    text: { lt: 'Meška', en: 'Bear' },
   },
   {
     id: 'hard-02',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Meška', en: 'Bear' },
+    text: { lt: 'Judanti dekoracija', en: 'Moving decoration' },
   },
   {
     id: 'hard-03',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Judanti dekoracija', en: 'Moving decoration' },
-  },
-  {
-    id: 'hard-04',
-    categoryId: CategoryId.Hard,
-    source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdinė muzika', en: 'Christmas music' },
   },
   {
-    id: 'hard-05',
+    id: 'hard-04',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -36,13 +30,13 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-06',
+    id: 'hard-05',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: { lt: 'Kalėdų senelis ant kopėčių', en: 'Santa Claus on a ladder' },
   },
   {
-    id: 'hard-07',
+    id: 'hard-06',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -51,7 +45,7 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-08',
+    id: 'hard-07',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -60,7 +54,7 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-09',
+    id: 'hard-08',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -69,7 +63,7 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-10',
+    id: 'hard-09',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
@@ -78,12 +72,21 @@ export const HARD_DEFAULT_PROMPTS = defineDefaultPrompts([
     },
   },
   {
-    id: 'hard-11',
+    id: 'hard-10',
     categoryId: CategoryId.Hard,
     source: PromptSource.BuiltIn,
     text: {
       lt: 'Bent trys elniai viename kieme',
       en: 'At least three reindeer in one yard',
+    },
+  },
+  {
+    id: 'hard-11',
+    categoryId: CategoryId.Hard,
+    source: PromptSource.BuiltIn,
+    text: {
+      lt: 'Eglutė su papuošta viršūne',
+      en: 'Christmas tree with a decorated top',
     },
   },
 ])

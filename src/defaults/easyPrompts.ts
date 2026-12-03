@@ -94,16 +94,20 @@ export const EASY_DEFAULT_PROMPTS = defineDefaultPrompts([
     categoryId: CategoryId.Easy,
     source: PromptSource.BuiltIn,
     text: {
-      lt: 'Girlianda tik su baltomis lemputėmis',
-      en: 'String lights with only white bulbs',
+      lt: 'Girlianda tik su šiltai baltomis lemputėmis',
+      en: 'String lights with only warm white bulbs',
     },
   },
   {
     id: 'easy-14',
     categoryId: CategoryId.Easy,
     source: PromptSource.BuiltIn,
-    text: { lt: 'Papuošti laiptų turėklai', en: 'Decorated stair railings' },
+    text: {
+      lt: 'Girlianda tik su šaltai baltomis lemputėmis',
+      en: 'String lights with only cool white bulbs',
+    },
   },
+
   {
     id: 'easy-15',
     categoryId: CategoryId.Easy,
@@ -112,5 +116,17 @@ export const EASY_DEFAULT_PROMPTS = defineDefaultPrompts([
       lt: 'Šviečiantys varvekliai nuo stogo',
       en: 'Glowing icicles hanging from a roof',
     },
+  },
+  {
+    id: 'easy-16',
+    categoryId: CategoryId.Easy,
+    source: PromptSource.BuiltIn,
+    text: { lt: 'Papuošti laiptų turėklai', en: 'Decorated stair railings' },
+  },
+  {
+    id: 'easy-17',
+    categoryId: CategoryId.Easy,
+    source: PromptSource.BuiltIn,
+    text: { lt: 'Papuoštas krūmas', en: 'Decorated bush' },
   },
 ])
